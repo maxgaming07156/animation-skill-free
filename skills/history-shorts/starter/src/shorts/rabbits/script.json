@@ -1,0 +1,26 @@
+{
+  "title": "Napoleon vs the Rabbits",
+  "narrator": {
+    "voice": "Charon",
+    "style": "A casual, slightly cheeky storyteller telling a friend an absurd true history story. Brisk, natural pace, dry comic timing."
+  },
+  "cast": {
+    "napoleon": {
+      "voice": "Alnilam",
+      "style": "Napoleon, a proud, short-tempered French emperor in his late thirties, English with a French accent, slowly realising something is wrong."
+    }
+  },
+  "segments": [
+    { "shot": "proud", "who": "narrator", "text": "In 1807, Napoleon threw a party to celebrate beating half of Europe." },
+    { "shot": "chase", "who": "narrator", "text": "Then a thousand hungry rabbits ran straight at him.", "gap": 0.35 },
+    { "shot": "line", "who": "napoleon", "text": "Why are they not afraid?", "gap": 0.4 },
+    { "shot": "end", "who": "narrator", "text": "They were tame. They thought he was lunch.", "gap": 0.45 }
+  ],
+  "sound": {
+    "music": { "proud": "march", "chase": "scurry", "line": "still", "end": "warm" },
+    "effects": [
+      { "at": "chase", "offset": 0.1, "name": "thud" },
+      { "at": "end", "offset": 0.6, "name": "squeak" }
+    ]
+  }
+}

@@ -1,41 +1,45 @@
-# animation-skill-free
+# History Shorts
 
-A free, open-source **Agent Skill** for producing ~60-second vertical **2K (`1440×2560`, 30 fps) 3D Cartoon Animated Shorts** using **Three.js, React Three Fiber, and Remotion**.
+**Give your AI agent a strange true story. Get back a finished animated short and the posts to go with it.**
 
-## What's Inside
+![Frames from finished shorts](preview.webp)
 
-`skills/cartoon-3d-shorts/` bundles a complete, battle-tested studio pipeline:
-- **`SKILL.md`** — Full step-by-step workflow for coding agents (script → voiceover & word timings → 3D world & character staging → light background audio mix → still verification → 2K render → zero-flicker caption burn → QA).
-- **`templates/look/`** — Shared PBR lighting & look module (`LookRig`, `LookPost`, `LookWater`, Neutral tone mapping, 5-stop skies, PMREM sky reflections, coloured cool shadows, physical water).
-- **`templates/scene/`** — Reusable procedural PBR kit (`kit.ts`), v3 hybrid 3D character rig with 50+ outfits/hats & 2D lip-sync faces (`actor.ts`), and a reference Remotion composition (`PigWar.tsx`).
-- **`templates/audio/`** — Python DSP helpers (`dsp.py`, `instruments.py`, `sfx_gen.py`) and light background audio mixer (`mix.py`, mastered to `−14 LUFS`, `≤ −1.5 dBTP`).
-- **`scripts/`** —
-  - `gen_voice_template.py` — Gemini TTS + dead-pause tightening + `faster-whisper` word timestamps.
-  - `bridge-stills.mjs` — Fast half-scale Remotion still renderer for pre-render visual QA.
-  - `burn_captions.py` — Frame-exact PIL caption burner (eliminates headless Chrome HTML caption flicker).
-  - `short_qa.py` — Automated video/audio integrity & loudness QA.
-- **`references/`** — Environment detail guide (`DETAIL_GUIDE.md`) and 9:16 camera/framing spec (`CAMERA_AND_PACING.md`).
+You get a vertical 2K video of about a minute, with a fact-checked script, voices, animated characters, real sunlight, music, effects and word-by-word captions. You also get a title, caption and hashtags written for YouTube Shorts, TikTok and Instagram Reels.
 
-## Quick Install
+## Install
 
-### With `skills` CLI (Antigravity / Claude Code / Cursor / Codex)
 ```bash
 npx skills add maxgaming07156/animation-skill-free
 ```
 
-### Manual Install
-Clone this repo and copy `skills/cartoon-3d-shorts` into your agent's skills directory (for example `~/.agents/skills/cartoon-3d-shorts`):
-```bash
-git clone https://github.com/maxgaming07156/animation-skill-free.git
-cp -r animation-skill-free/skills/cartoon-3d-shorts ~/.agents/skills/
-```
+Or copy the `skills/history-shorts` folder into your agent's skills folder. For Claude Code that is `~/.claude/skills/`.
 
-## Prerequisites (for rendering)
-- **Node.js 20+** with a Remotion + Three.js (`@remotion/three`, `@react-three/fiber`, `three`, `postprocessing`) project
-- **FFmpeg** (`ffmpeg` / `ffprobe`)
-- **Python 3.10+** with `numpy`, `scipy`, `Pillow`, and `faster-whisper`
-- **Google Chrome** (for Remotion ANGLE/WebGL rendering)
-- Optional: `GEMINI_API_KEY` in `.env` for automated Gemini TTS narration
+## Use it
+
+Ask in plain words:
+
+> Make a history short about the day Napoleon lost to rabbits.
+
+> Write the YouTube, TikTok and Instagram captions for this history short.
+
+Your agent shows you the script and test pictures first, then makes the video. Nothing gets posted without your yes.
+
+## What you need
+
+- Node.js 20 or newer
+- Python 3.10 or newer
+- FFmpeg
+- Google Chrome (recommended)
+- A [Gemini API key](https://aistudio.google.com/apikey) for the voices, or your own recording
+
+## What's inside
+
+| | |
+|---|---|
+| `SKILL.md` | The steps, from topic to finished video |
+| `references/` | Short guides for script, camera, places, sound and captions |
+| `starter/` | A ready-to-run project with characters, places, tools and an example short |
 
 ## License
-MIT
+
+The code is [MIT](LICENSE). The caption font, Montserrat, uses the [SIL Open Font License](skills/history-shorts/starter/assets/OFL.txt). Videos are made with [Remotion](https://www.remotion.dev/license), which is free for individuals and small teams. Larger companies need its license.
